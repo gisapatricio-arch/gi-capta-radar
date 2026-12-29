@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#393640"><meta name="description" content="Radar de comunidades públicas para divulgação autorizada do Achadinhos do Lar com a Gi.">
+<link rel="manifest" href="manifest.webmanifest"><title>Gi Capta Radar 2.0</title>
+<style>
+:root{--ink:#393640;--mauve:#777080;--rose:#A99BA4;--pale:#F0E9E5;--line:#e6dfe2;--green:#287a52;--gold:#a8793e}
+*{box-sizing:border-box}body{margin:0;background:#f7f4f3;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:white;padding:23px 17px}header .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e6dfe2}h1{font-size:27px;margin:4px 0}header p{margin:0;color:#e5dfe4;font-size:13px}
+main{max-width:850px;margin:auto;padding:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 2px 10px #3936400a}
+h2{font-size:17px;margin:0 0 9px}.muted{color:var(--mauve);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button,.btn{border:0;border-radius:10px;padding:11px 13px;background:var(--ink);color:white;font-weight:650;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#eee9ec;color:var(--ink)}button.green{background:var(--green)}button.gold{background:#f3eadf;color:#65451f}button:disabled{opacity:.5}
+.cat{background:#f5f1f2;color:var(--ink);text-align:left;border:1px solid var(--line);min-height:68px}.cat small{display:block;color:var(--mauve);font-weight:400;margin-top:3px}
+label{display:block;font-size:12px;font-weight:700;margin:9px 0 4px}input,select,textarea{width:100%;border:1px solid #d9d0d5;border-radius:9px;padding:10px;font:inherit;background:white;color:var(--ink)}
+.row{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.row>*{flex:1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f5f1f2;border-radius:12px;padding:11px}.stat b{font-size:22px;display:block}.stat span{font-size:11px;color:var(--mauve)}
+.results{display:grid;gap:8px;margin-top:10px}.result{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff}.result strong{display:block}.pill{display:inline-block;background:#f0e9e5;border-radius:20px;padding:3px 8px;font-size:10px;margin:4px 4px 0 0}
+.notice{background:#f7f0e9;border-left:4px solid #b58b58;padding:10px 11px;border-radius:8px;font-size:12px}
+footer{text-align:center;color:#777080;font-size:11px;padding:8px 18px 25px}
+.tabs{display:flex;gap:6px;overflow:auto;margin:0 0 12px}.tabs button{white-space:nowrap}.tabs button.active{background:var(--green)}
+.hidden{display:none!important}.score{font-weight:750;color:var(--green)}.small{font-size:11px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.row>*{min-width:100%}}
+</style></head>
+<body>
+<header><div class="tag">Achadinhos do Lar com a Gi</div><h1>Gi Capta Radar <span style="font-size:13px;color:#d9cbd2">2.0</span></h1><p>Encontre comunidades, avalie oportunidades e acompanhe sua divulgação.</p></header>
+<main>
+<section class="card"><div class="stats">
+<div class="stat"><b id="nSaved">0</b><span>comunidades salvas</span></div><div class="stat"><b id="nAllowed">0</b><span>com autorização</span></div><div class="stat"><b id="nJoined">0</b><span>entradas registradas</span></div>
+</div></section>
+<nav class="tabs"><button class="active" data-tab="radar">Radar</button><button class="secondary" data-tab="cadastro">Cadastrar</button><button class="secondary" data-tab="painel">Acompanhamento</button></nav>
+<section id="radar" class="tab">
+<div class="card"><h2>1. Escolha o público</h2><p class="muted">Selecione um tema ou escreva palavras específicas. O app abre pesquisas direcionadas em fontes públicas.</p>
+<div class="grid">
+<button class="cat" data-q="decoração farmhouse casa rústica mulheres Brasil">🏡 Decoração e farmhouse<small>Casa, decoração, estilo rústico</small></button>
+<button class="cat" data-q="organização cuidados com o lar limpeza cozinha Brasil">🧺 Organização e cuidados com o lar<small>Limpeza, cozinha, organização</small></button>
+<button class="cat" data-q="achadinhos promoções ofertas cupons Brasil">🛍️ Achadinhos e promoções<small>Ofertas, cupons e compras</small></button>
+<button class="cat" data-q="casa aconchegante rotina doméstica decoração Brasil">☕ Casa aconchegante<small>Inspiração e vida doméstica</small></button>
+</div>
+<label for="query">Personalize sua busca</label><input id="query" placeholder="Ex.: grupos de decoração de cozinha farmhouse">
+<label for="source">Onde pesquisar?</label><select id="source"><option value="all">Todas as fontes</option><option value="whatsapp">Convites públicos de WhatsApp</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option><option value="pinterest">Pinterest</option><option value="reddit">Reddit e fóruns</option><option value="web">Sites e blogs de decoração</option></select>
+<div class="row"><button id="searchAll" class="green">Pesquisar oportunidades</button><button id="searchWhats" class="secondary">Só convites WhatsApp</button></div>
+<div id="searchLinks" class="results"></div>
+</div>
+<div class="card"><h2>2. Como avaliar uma oportunidade</h2><p class="muted">Abra o resultado, confira se a comunidade está ativa e leia as regras antes de divulgar.</p>
+<div class="grid"><div class="result"><b>Alta prioridade</b><p class="small">Tema muito alinhado + comunidade ativa + divulgação autorizada.</p></div><div class="result"><b>Verificar antes</b><p class="small">Tema alinhado, mas regras ou atividade ainda não confirmadas.</p></div></div>
+</div></section>
+<section id="cadastro" class="tab hidden"><div class="card"><h2>Registrar comunidade encontrada</h2>
+<label>Nome da comunidade</label><input id="name" placeholder="Ex.: Mulheres que amam decoração">
+<label>Link público</label><input id="url" placeholder="https://...">
+<label>Plataforma</label><select id="platform"><option>WhatsApp</option><option>Facebook</option><option>Instagram</option><option>Pinterest</option><option>Reddit / Fórum</option><option>Site / Blog</option><option>Outra</option></select>
+<label>Alinhamento com nosso público</label><select id="fit"><option value="3">Muito alinhado</option><option value="2">Parcialmente alinhado</option><option value="1">Pouco alinhado</option></select>
+<label>Atividade observada</label><select id="activity"><option value="3">Ativa / publicações recentes</option><option value="2">Atividade moderada</option><option value="1">Pouco ativa / não confirmei</option></select>
+<label>Permissão para divulgar</label><select id="permission"><option value="unknown">Ainda não verifiquei</option><option value="yes">Regras permitem divulgação</option><option value="ask">Pedir autorização ao administrador</option><option value="no">Não permite divulgação</option></select>
+<label>Entradas geradas (opcional)</label><input id="joined" type="number" min="0" value="0">
+<label>Observações</label><textarea id="notes" rows="2" placeholder="Regras, frequência, contato do administrador..."></textarea>
+<button id="save" class="green" style="margin-top:10px">Salvar oportunidade</button><div id="saveMsg" class="muted"></div></div></section>
+<section id="painel" class="tab hidden"><div class="card"><h2>Oportunidades registradas</h2><p class="muted">Os dados ficam neste aparelho. Atualize entradas após conferir os resultados no WhatsApp.</p><div id="saved" class="results"></div></div>
+<div class="card"><h2>Convite para divulgação autorizada</h2><textarea id="invite" rows="5">Oi! Para quem gosta de decoração, organização e achadinhos para casa: temos um grupo onde compartilhamos ofertas e inspirações. Se tiver interesse, será muito bem-vinda! Entre por este link: https://chat.whatsapp.com/IallTBws8ZF1CS7gfpjnXF?s=cl&p=a&iam=2</textarea><div class="row"><button id="copy" class="green">Copiar convite</button><button id="share" class="secondary">Compartilhar</button></div></div></section>
+<div class="notice"><b>Importante:</b> esta versão pesquisa por meio de links para buscadores e páginas públicas; ela não rastreia a internet sozinha, não acessa grupos fechados, não extrai números ou membros e não adiciona pessoas. Respeite as regras de cada comunidade, a privacidade e a autorização dos administradores. O convite é para adesão voluntária.</div>
+</main><footer>Gi Capta Radar 2.0 • Protótipo gratuito • Registros locais neste aparelho</footer>
+<script>
+const KEY='gicapta.communities.v2';let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x===b);x.classList.toggle('secondary',x!==b)});});
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{$('query').value=b.dataset.q;});
+const searchDefs=[
+['Google','https://www.google.com/search?q='],
+['Bing','https://www.bing.com/search?q='],
+['WhatsApp público','https://www.google.com/search?q='],
+['Facebook','https://www.google.com/search?q='],
+['Instagram','https://www.google.com/search?q='],
+['Pinterest','https://www.google.com/search?q='],
+['Reddit','https://www.google.com/search?q='],
+['Sites e blogs','https://www.google.com/search?q=']
+];
+function makeSearch(q,source){let list=[];const add=(label,url)=>list.push({label,url:url+encodeURIComponent(q)});
+if(source==='all'||source==='web'){add('Google — busca geral','https://www.google.com/search?q=');add('Bing — busca geral','https://www.bing.com/search?q=');add('Sites e blogs','https://www.google.com/search?q='+encodeURIComponent('site:') );}
+if(source==='all'||source==='whatsapp')add('Convites públicos de WhatsApp','https://www.google.com/search?q='+encodeURIComponent('site:chat.whatsapp.com '));
+if(source==='all'||source==='facebook')add('Facebook — grupos e páginas','https://www.google.com/search?q='+encodeURIComponent('site:facebook.com/groups '));
+if(source==='all'||source==='instagram')add('Instagram — perfis e hashtags','https://www.google.com/search?q='+encodeURIComponent('site:instagram.com '));
+if(source==='all'||source==='pinterest')add('Pinterest — ideias e comunidades','https://www.google.com/search?q='+encodeURIComponent('site:pinterest.com '));
+if(source==='all'||source==='reddit')add('Reddit e fóruns','https://www.google.com/search?q='+encodeURIComponent('site:reddit.com '));
+return list;}
+function search(q,onlyWhats=false){const src=onlyWhats?'whatsapp':$('source').value;const links=makeSearch(q,src);$('searchLinks').innerHTML='';links.forEach(x=>{const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.className='btn secondary';a.textContent='Abrir: '+x.label;$('searchLinks').appendChild(a)});}
+$('searchAll').onclick=()=>{let q=$('query').value.trim();if(!q)q='comunidades de decoração organização achadinhos para casa Brasil';search(q)};
+$('searchWhats').onclick=()=>{let q=$('query').value.trim();if(!q)q='decoração organização achadinhos para casa Brasil';search(q,true)};
+$('save').onclick=()=>{const name=$('name').value.trim();if(!name){$('saveMsg').textContent='Informe o nome da comunidade.';return}records.unshift({id:Date.now(),name,url:$('url').value.trim(),platform:$('platform').value,fit:+$('fit').value,activity:+$('activity').value,permission:$('permission').value,joined:Math.max(0,+$('joined').value||0),notes:$('notes').value.trim(),created:new Date().toISOString()});persist();['name','url','notes'].forEach(k=>$(k).value='');$('joined').value=0;$('saveMsg').textContent='Oportunidade salva.';render();};
+function persist(){localStorage.setItem(KEY,JSON.stringify(records))}
+function score(r){return r.fit+r.activity+(r.permission==='yes'?3:r.permission==='ask'?1:0)}
+function render(){$('nSaved').textContent=records.length;$('nAllowed').textContent=records.filter(x=>x.permission==='yes').length;$('nJoined').textContent=records.reduce((a,x)=>a+(+x.joined||0),0);$('saved').innerHTML='';if(!records.length){$('saved').textContent='Ainda não há comunidades cadastradas.';return}
+records.forEach(r=>{const d=document.createElement('div');d.className='result';const title=document.createElement('strong');title.textContent=r.name;d.appendChild(title);const p=document.createElement('span');p.className='pill';p.textContent=r.platform;d.appendChild(p);const perm=document.createElement('span');perm.className='pill';perm.textContent=({unknown:'Permissão pendente',yes:'Autorizado',ask:'Pedir autorização',no:'Não permite'})[r.permission];d.appendChild(perm);const sc=document.createElement('div');sc.className='small';sc.innerHTML='Prioridade estimada: <b class="score">'+score(r)+'/9</b> • Entradas: '+r.joined;d.appendChild(sc);if(r.notes){const n=document.createElement('p');n.className='muted';n.textContent=r.notes;d.appendChild(n)}if(r.url){const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.textContent='Abrir comunidade';d.appendChild(a)}const controls=document.createElement('div');controls.className='row';const add=document.createElement('button');add.className='secondary';add.textContent='+1 entrada';add.onclick=()=>{r.joined++;persist();render()};const del=document.createElement('button');del.className='gold';del.textContent='Excluir';del.onclick=()=>{records=records.filter(x=>x.id!==r.id);persist();render()};controls.append(add,del);d.appendChild(controls);$('saved').appendChild(d)})}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('invite').value);alert('Convite copiado.')}catch{alert('Selecione e copie o texto manualmente.')}};
+$('share').onclick=async()=>{if(navigator.share){try{await navigator.share({text:$('invite').value})}catch(e){}}else location.href='https://wa.me/?text='+encodeURIComponent($('invite').value)};
+render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

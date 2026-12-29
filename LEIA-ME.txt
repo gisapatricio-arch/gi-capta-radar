@@ -1,0 +1,20 @@
+GI CAPTA RADAR 2.0
+==================
+Protótipo PWA gratuito para Android.
+
+O que há nesta versão:
+- Pesquisas direcionadas em Google e Bing para WhatsApp público, Facebook, Instagram, Pinterest, Reddit/fóruns e sites/blogs.
+- Cadastro local de comunidades, avaliação manual de alinhamento e atividade, situação da autorização.
+- Painel de oportunidades e registro manual de entradas.
+- Convite copiável/compartilhável.
+
+Limites:
+- As buscas abrem páginas públicas de buscadores; não há rastreador automático, servidor, crawler ou integração oficial com redes sociais.
+- Não acessa grupos fechados, não extrai membros/telefones e não adiciona pessoas automaticamente.
+- Confirme as regras e obtenha autorização antes de divulgar.
+- Os dados ficam no armazenamento local do navegador/aparelho. Faça backup antes de limpar os dados do navegador.
+
+Instalação:
+1. Hospede os arquivos em HTTPS (ex.: GitHub Pages).
+2. Abra o endereço no Chrome do Android.
+3. Menu ⋮ > Adicionar à tela inicial / Instalar aplicativo.

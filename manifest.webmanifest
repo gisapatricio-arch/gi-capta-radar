@@ -1,0 +1,9 @@
+{
+  "name": "Gi Capta Radar",
+  "short_name": "Gi Capta",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f4f3",
+  "theme_color": "#393640",
+  "lang": "pt-BR"
+}
