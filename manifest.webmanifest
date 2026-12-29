@@ -1,8 +1,13 @@
+
 {
+  "id": "./",
   "name": "Gi Capta Radar",
   "short_name": "Gi Capta",
+  "description": "Encontre comunidades e oportunidades para divulgar seu grupo Achadinhos do Lar com a Gi.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f7f4f3",
   "theme_color": "#393640",
   "lang": "pt-BR"
